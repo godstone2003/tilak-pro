@@ -1,0 +1,27 @@
+version: '3.8'
+services: 
+  dbserver:
+    build: ./dbserver 
+    restart: always 
+    environment:
+      MYSQL_DATABASE: 7009db
+      MYSQL_USER: wwwclient23
+      MYSQL_PASSWORD: wwwclient23Creds
+      MYSQL_ROOT_PASSWORD: rootpassword
+      
+    networks:
+      app_network:
+        aliases:
+          - db.cyber23.test
+  webserver:
+    build: ./webserver  
+    ports:
+      - "8080:80"   
+    depends_on:
+      - dbserver
+      
+    networks:
+      - app_network
+networks:
+  app_network:
+    driver: bridge
